@@ -251,3 +251,32 @@
 @media (min-width: 1024px) { .container { padding-left: 2rem; padding-right: 2rem; } }
 @media (min-width: 1280px) { .container:not([class*="max-w-"]) { max-width: 1200px; } }
 @media (min-width: 1536px) { .container:not([class*="max-w-"]) { max-width: 1280px; } }
+
+/* ========================================
+   Readable contrast (WCAG AA) — owner approved 2026-12-01.
+   Same brand colours, one shade adjusted where text sat on a weak background.
+   ======================================== */
+/* yellow buttons: keep the yellow, use dark text instead of white */
+.bg-secondary.text-white, .bg-amber-500.text-white { color: #111827; }
+.bg-secondary.text-white i, .bg-amber-500.text-white i { color: inherit; }
+/* green WhatsApp buttons: one shade darker so white text is readable */
+.bg-green-500.text-white, .bg-green-600.text-white, .bg-emerald-500.text-white, .bg-emerald-600.text-white { background-color: #15803d; }
+.bg-green-500.text-white:hover, .bg-green-600.text-white:hover, .bg-emerald-500.text-white:hover, .bg-emerald-600.text-white:hover { background-color: #166534; }
+/* yellow words on white (logo «جدة», headings) */
+.text-primary .text-secondary, .bg-white .text-secondary { color: #b45309; }
+/* yellow words on the blue brand background */
+.bg-primary .text-secondary, .bg-primary-custom .text-secondary { color: #fcd34d; }
+/* small grey text on the dark footer */
+.bg-gray-900 .text-gray-500, footer .text-gray-500 { color: #9ca3af; }
+/* page templates that use the *-custom colour classes */
+.bg-secondary-custom.text-white { color: #111827; }
+.bg-secondary-custom.text-white i { color: inherit; }
+.text-primary-custom .text-secondary-custom, .bg-white .text-secondary-custom { color: #b45309; }
+.bg-primary-custom .text-secondary-custom, .bg-primary .text-secondary-custom { color: #fcd34d; }
+/* sidebar table-of-contents active item, and WhatsApp buttons */
+a.nav-item.active, a.nav-item:hover { color: #b45309; }
+a.btn-whatsapp { background: #15803d; }
+a.btn-whatsapp:hover { background: #166534; }
+/* WhatsApp button text stays white inside article content; faint breadcrumb on light grey */
+a.btn-whatsapp, .content-section a.btn-whatsapp { color: #fff !important; }
+.bg-gray-100 .text-gray-500 { color: #4b5563; }
