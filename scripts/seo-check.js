@@ -18,7 +18,7 @@ function listPages(dir, out = []) {
         if (SKIP.has(f)) continue;
         const p = path.join(dir, f);
         if (fs.statSync(p).isDirectory()) listPages(p, out);
-        else if (f.endsWith('.html') && f !== 'footer.html') out.push(p);
+        else if (f.endsWith('.html') && f !== 'footer.html' && !/^google[0-9a-f]+\.html$/.test(f)) out.push(p);
     }
     return out;
 }
