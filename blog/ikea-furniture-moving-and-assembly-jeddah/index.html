@@ -33,8 +33,8 @@
     <meta name="twitter:image" content="https://khaleejjeddah.com/assets/img/furniture-dismantling-and-assembly-in-jeddah.webp">
 
     <link rel="preload" href="/assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/dist/output.css">
-    <link rel="stylesheet" href="/assets/css/fa-subset.css?v=2">
+    <link rel="stylesheet" href="/dist/output.css?v=3b96fe22">
+    <link rel="stylesheet" href="/assets/css/fa-subset.css?v=6023d4c8">
 
     <!-- =========================
     Article Schema
@@ -373,16 +373,9 @@
             padding: 0 1.25rem 1rem 1.25rem;
             color: #475569;
             line-height: 1.8;
-            display: none;
         }
 
-        .faq-item.active .faq-content {
-            display: block;
-        }
 
-        .faq-item.active .faq-icon {
-            transform: rotate(180deg);
-        }
 
         .float-call, .float-whatsapp {
             position: fixed;
@@ -417,7 +410,7 @@
                     <span class="text-2xl font-bold text-primary">خليج <span class="text-secondary">جدة</span></span>
                 </a>
 
-                <ul class="hidden lg:flex items-center gap-8 font-semibold">
+                <ul class="hidden lg:flex items-center gap-4 xl:gap-8 whitespace-nowrap font-semibold">
                     <li><a href="/" class="hover:text-primary transition">الرئيسية</a></li>
                     <li><a href="/about/" class="hover:text-primary transition">من نحن</a></li>
                     <li class="relative group">
@@ -453,7 +446,7 @@
                     </a>
                 </div>
 
-                <button id="menu-btn" class="lg:hidden text-2xl text-primary focus:outline-none" aria-label="القائمة">
+                <button type="button" id="menu-btn" class="lg:hidden text-2xl text-primary focus:outline-none" aria-label="القائمة">
                     <i class="fas fa-bars"></i>
                 </button>
             </div>
@@ -464,10 +457,10 @@
                 <li><a href="/" class="block py-3 px-4 hover:bg-blue-50 rounded-xl transition font-bold">الرئيسية</a></li>
                 <li><a href="/about/" class="block py-3 px-4 hover:bg-blue-50 rounded-xl transition font-bold">من نحن</a></li>
                 <li>
-                    <div class="w-full flex justify-between items-center py-3 px-4 hover:bg-blue-50 rounded-xl transition font-bold cursor-pointer" onclick="document.getElementById('mobile-services-dropdown').classList.toggle('hidden')">
+                    <button type="button" id="mobile-services-btn" class="w-full flex justify-between items-center py-3 px-4 hover:bg-blue-50 rounded-xl transition font-bold" aria-expanded="false" aria-controls="mobile-services-dropdown">
                         <span>الخدمات</span>
                         <i class="fas fa-chevron-down"></i>
-                    </div>
+                    </button>
                     <ul id="mobile-services-dropdown" class="hidden bg-gray-50 rounded-xl mt-2 p-2">
                         <li><a href="/furniture-moving-in-jeddah/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-primary transition border-b border-gray-100 last:border-0">نقل الأثاث المنزلي بجدة</a></li>
                         <li><a href="/apartment-furniture-moving-jeddah/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-primary transition border-b border-gray-100 last:border-0">نقل عفش شقق بجدة</a></li>
@@ -727,7 +720,7 @@
                     <h2>أسئلة شائعة حول فك وتركيب أثاث إيكيا بجدة</h2>
                     
                     <div class="faq-item">
-                        <button class="faq-toggle" onclick="toggleFaq(this)">
+                        <button type="button" class="faq-toggle">
                             <span>هل يمكن نقل دواليب إيكيا (مثل خزانة PAX) دون فكها بالكامل؟</span>
                             <i class="fas fa-chevron-down faq-icon text-secondary transition-transform"></i>
                         </button>
@@ -737,7 +730,7 @@
                     </div>
 
                     <div class="faq-item">
-                        <button class="faq-toggle" onclick="toggleFaq(this)">
+                        <button type="button" class="faq-toggle">
                             <span>كيف يتم الحفاظ على مسامير وإكسسوارات إيكيا من الضياع؟</span>
                             <i class="fas fa-chevron-down faq-icon text-secondary transition-transform"></i>
                         </button>
@@ -747,7 +740,7 @@
                     </div>
 
                     <div class="faq-item">
-                        <button class="faq-toggle" onclick="toggleFaq(this)">
+                        <button type="button" class="faq-toggle">
                             <span>ماذا لو كانت ثقوب المسامير متسعة أو تالفة في خشب إيكيا القديم؟</span>
                             <i class="fas fa-chevron-down faq-icon text-secondary transition-transform"></i>
                         </button>
@@ -757,7 +750,7 @@
                     </div>
 
                     <div class="faq-item">
-                        <button class="faq-toggle" onclick="toggleFaq(this)">
+                        <button type="button" class="faq-toggle">
                             <span>هل توفرون كتالوجات ورسومات تجميع لقطع إيكيا المعقدة؟</span>
                             <i class="fas fa-chevron-down faq-icon text-secondary transition-transform"></i>
                         </button>
@@ -767,7 +760,7 @@
                     </div>
 
                     <div class="faq-item">
-                        <button class="faq-toggle" onclick="toggleFaq(this)">
+                        <button type="button" class="faq-toggle">
                             <span>كم تبلغ تكلفة فك وتركيب غرفة نوم إيكيا كاملة في جدة؟</span>
                             <i class="fas fa-chevron-down faq-icon text-secondary transition-transform"></i>
                         </button>
@@ -1012,35 +1005,10 @@
 </footer>
 <!-- footer:end -->
 </div>
-    <script src="/assets/js/footer.js" defer></script>
+    <script src="/assets/js/main.js?v=aa21d94d" defer></script>
+    <script src="/assets/js/footer.js?v=5870fe71" defer></script>
 
-    <!-- Scripts -->
-    <script>
-        function toggleFaq(button) {
-            const item = button.parentElement;
-            item.classList.toggle('active');
-        }
-
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('md:top-0');
-                navbar.classList.remove('md:top-auto');
-            } else {
-                navbar.classList.remove('md:top-0');
-                navbar.classList.add('md:top-auto');
-            }
-        });
-
-        const menuBtn = document.getElementById('menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        if (menuBtn && mobileMenu) {
-            menuBtn.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
-        }
-    </script>
-    <script src="/assets/js/services.js" defer></script>
+    <script src="/assets/js/services.js?v=4263df0b" defer></script>
 </body>
 
 </html>

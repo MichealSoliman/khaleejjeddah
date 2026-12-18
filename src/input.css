@@ -94,7 +94,7 @@
 
     .sticky-sidebar {
         position: sticky;
-        top: 20px;
+        top: 100px;
     }
 
     .content-section {
@@ -127,12 +127,6 @@
 
     .content-section a:not(.btn):not(.no-link-style):hover {
         color: #f59e0b;
-    }
-
-    .faq-content {
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.4s ease-out;
     }
 
     .btn-whatsapp {
@@ -280,3 +274,28 @@ a.btn-whatsapp:hover { background: #166534; }
 /* WhatsApp button text stays white inside article content; faint breadcrumb on light grey */
 a.btn-whatsapp, .content-section a.btn-whatsapp { color: #fff !important; }
 .bg-gray-100 .text-gray-500 { color: #4b5563; }
+
+/* ========================================
+   Menus and FAQ (behaviour in assets/js/main.js)
+   Open/closed state is aria-expanded on the button; the answer is the element right after it.
+   ======================================== */
+.faq-toggle + .faq-content, .faq-question + .faq-answer { display: none; max-height: none; overflow: visible; }
+.faq-toggle[aria-expanded="true"] + .faq-content, .faq-question[aria-expanded="true"] + .faq-answer { display: block; animation: faq-open 0.25s ease-out; }
+@media (scripting: none) { .faq-toggle + .faq-content, .faq-question + .faq-answer { display: block; } }
+@keyframes faq-open { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.faq-toggle > i, .faq-question > i, #mobile-services-btn > i { transition: transform 0.25s ease; }
+.faq-toggle[aria-expanded="true"] > i, .faq-question[aria-expanded="true"] > i, #mobile-services-btn[aria-expanded="true"] > i { transform: rotate(180deg); }
+
+/* desktop services list: two columns so it fits short laptop screens; opens by hover, keyboard or click */
+#desktop-services-dropdown { display: grid; grid-template-columns: 1fr 1fr; width: 30rem; margin-top: 0; max-height: calc(100vh - 100px); overflow-y: auto; }
+.group:focus-within > #desktop-services-dropdown, [aria-expanded="true"] + #desktop-services-dropdown { opacity: 1; visibility: visible; }
+
+/* mobile menu: finger-size button, and the open menu scrolls when it is longer than the screen */
+#menu-btn { min-width: 44px; min-height: 44px; }
+#mobile-menu { max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px); overflow-y: auto; overscroll-behavior: contain; }
+
+/* in-page links stop below the fixed header */
+:where(main, section, div, article, h2, h3)[id] { scroll-margin-top: 100px; }
+/* long sidebars scroll on their own instead of running off the screen */
+@media (min-width: 1024px) { .sticky-sidebar { max-height: calc(100vh - 120px); overflow-y: auto; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }

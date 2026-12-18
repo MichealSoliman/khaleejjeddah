@@ -12,6 +12,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const ROOT = path.resolve(__dirname, '..');
 const SKIP = new Set(['node_modules', '.git', 'assets', 'dist', 'src', 'favicon', 'scripts']);
@@ -73,7 +74,7 @@ function fillDropdown(html, id, url) {
     let header = '';
     let itemClass = DEFAULT_CLASS[id];
     if (items.length) {
-        if (/href="\/services\/"/.test(items[0])) header = items.shift();
+        if (/href="\/(services\/)?"/.test(items[0])) header = items.shift();
         const plain = items.find(li => !/font-bold|bg-blue-50 text-primary/.test(li)) || items[0];
         const cls = plain && plain.match(/<a\b[^>]*class="([^"]*)"/);
         if (cls) itemClass = cls[1];
@@ -94,6 +95,18 @@ function injectFooter(html, footer) {
     return html.replace(/<div id="site-footer">\s*<\/div>/, `<div id="site-footer">\n${block}\n</div>`);
 }
 
+// Browsers keep CSS/JS for a month (.htaccess), so each file's URL carries a hash of its content:
+// visitors get the new file right after an update and keep the cached one otherwise.
+const ASSETS = ['/dist/output.css', '/assets/css/fa-subset.css', '/assets/js/main.js', '/assets/js/services.js', '/assets/js/footer.js'];
+const STAMPS = ASSETS.map(a => {
+    const body = fs.readFileSync(path.join(ROOT, a), 'utf8').replace(/\r/g, '');
+    const hash = crypto.createHash('md5').update(body).digest('hex').slice(0, 8);
+    return [new RegExp('((?:href|src)=")' + a.replace(/[.]/g, '\\.') + '(?:\\?v=[^"]*)?"', 'g'), `$1${a}?v=${hash}"`];
+});
+function stampAssets(html) {
+    return STAMPS.reduce((h, [re, to]) => h.replace(re, to), html);
+}
+
 const footer = fs.readFileSync(path.join(ROOT, 'footer.html'), 'utf8');
 let changed = 0;
 for (const file of listPages(ROOT)) {
@@ -102,6 +115,7 @@ for (const file of listPages(ROOT)) {
     let html = injectFooter(before, footer);
     html = fillDropdown(html, 'desktop-services-dropdown', url);
     html = fillDropdown(html, 'mobile-services-dropdown', url);
+    html = stampAssets(html);
     if (html !== before) {
         fs.writeFileSync(file, html);
         changed++;

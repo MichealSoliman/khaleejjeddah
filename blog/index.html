@@ -47,7 +47,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon/favicon-96x96.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/dist/output.css">
+  <link rel="stylesheet" href="/dist/output.css?v=3b96fe22">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -126,7 +126,7 @@
     }
     </script>
   <!-- Font Awesome -->
-<link rel="stylesheet" href="/assets/css/fa-subset.css?v=2">
+<link rel="stylesheet" href="/assets/css/fa-subset.css?v=6023d4c8">
   <style>
     body {
       font-family: 'Cairo', system-ui, -apple-system, sans-serif;
@@ -167,7 +167,7 @@
         </a>
 
         <!-- Desktop Menu -->
-        <ul class="hidden lg:flex items-center gap-8 font-semibold">
+        <ul class="hidden lg:flex items-center gap-4 xl:gap-8 whitespace-nowrap font-semibold">
           <li><a href="/" class="hover:text-primary transition">الرئيسية</a></li>
           <li><a href="/about/" class="hover:text-primary transition">من نحن</a></li>
 
@@ -211,7 +211,7 @@
         </div>
 
         <!-- Mobile Menu Toggle -->
-        <button id="menu-btn" class="lg:hidden text-2xl text-primary focus:outline-none" aria-label="فتح القائمة">
+        <button type="button" id="menu-btn" class="lg:hidden text-2xl text-primary focus:outline-none" aria-label="فتح القائمة">
           <i class="fas fa-bars"></i>
         </button>
       </div>
@@ -225,12 +225,10 @@
         <li><a href="/about/" class="block py-3 px-4 hover:bg-blue-50 rounded-xl transition font-bold">من نحن</a></li>
 
         <li>
-          <div
-            class="w-full flex justify-between items-center py-3 px-4 hover:bg-blue-50 rounded-xl transition font-bold cursor-pointer"
-            onclick="document.getElementById('mobile-services-dropdown').classList.toggle('hidden')">
+          <button type="button" id="mobile-services-btn" class="w-full flex justify-between items-center py-3 px-4 hover:bg-blue-50 rounded-xl transition font-bold" aria-expanded="false" aria-controls="mobile-services-dropdown">
             <span>الخدمات</span>
             <i class="fas fa-chevron-down"></i>
-          </div>
+          </button>
           <ul id="mobile-services-dropdown" class="hidden bg-gray-50 rounded-xl mt-2 p-2">
               <li><a href="/furniture-moving-in-jeddah/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-primary transition border-b border-gray-100 last:border-0">نقل الأثاث المنزلي بجدة</a></li>
               <li><a href="/apartment-furniture-moving-jeddah/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-primary transition border-b border-gray-100 last:border-0">نقل عفش شقق بجدة</a></li>
@@ -911,73 +909,17 @@
 </footer>
 <!-- footer:end -->
 </div>
-    <script src="/assets/js/footer.js" defer></script>
+    <script src="/assets/js/main.js?v=aa21d94d" defer></script>
+    <script src="/assets/js/footer.js?v=5870fe71" defer></script>
 
   <!-- Scroll To Top -->
-  <button id="scroll-top"
+  <button type="button" id="scroll-top" aria-label="العودة إلى أعلى الصفحة"
     class="fixed bottom-8 right-8 w-12 h-12 bg-primary text-white rounded-2xl shadow-2xl flex items-center justify-center opacity-0 invisible transition-all duration-300 z-50 hover:-translate-y-2">
     <i class="fas fa-arrow-up"></i>
   </button>
 
-  <!-- JavaScript -->
-  <script>
-    // Navbar scroll effect
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 50) {
-        navbar.classList.add('md:top-0');
-        navbar.classList.remove('md:top-auto');
-      } else {
-        navbar.classList.remove('md:top-0');
-        navbar.classList.add('md:top-auto');
-      }
-    });
 
-    // Mobile Menu Toggle
-    const menuBtn = document.getElementById('menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    if (menuBtn && mobileMenu) {
-      menuBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-        const icon = menuBtn.querySelector('i');
-        if (icon) {
-          icon.classList.toggle('fa-bars');
-          icon.classList.toggle('fa-times');
-        }
-      });
-
-      document.querySelectorAll('#mobile-menu a').forEach(link => {
-        link.addEventListener('click', () => {
-          mobileMenu.classList.add('hidden');
-          const icon = menuBtn.querySelector('i');
-          if (icon) {
-            icon.classList.add('fa-bars');
-            icon.classList.remove('fa-times');
-          }
-        });
-      });
-    }
-
-    // Scroll To Top Button
-    const scrollTopBtn = document.getElementById('scroll-top');
-    if (scrollTopBtn) {
-      window.addEventListener('scroll', () => {
-        if (window.scrollY > 500) {
-          scrollTopBtn.classList.remove('opacity-0', 'invisible');
-          scrollTopBtn.classList.add('opacity-100', 'visible');
-        } else {
-          scrollTopBtn.classList.add('opacity-0', 'invisible');
-          scrollTopBtn.classList.remove('opacity-100', 'visible');
-        }
-      });
-
-      scrollTopBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    }
-  </script>
-
-  <script src="/assets/js/services.js" defer></script>
+  <script src="/assets/js/services.js?v=4263df0b" defer></script>
 </body>
 
 </html>

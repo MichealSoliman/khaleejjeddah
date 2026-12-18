@@ -51,8 +51,8 @@
 
     <!-- Stylesheets -->
     <link rel="preload" href="/assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/dist/output.css">
-    <link rel="stylesheet" href="/assets/css/fa-subset.css?v=2">
+    <link rel="stylesheet" href="/dist/output.css?v=3b96fe22">
+    <link rel="stylesheet" href="/assets/css/fa-subset.css?v=6023d4c8">
 
     <!-- Custom Styling -->
     <style>
@@ -63,7 +63,7 @@
 
         .sticky-sidebar {
             position: sticky;
-            top: 20px;
+            top: 100px;
         }
 
         .content-section {
@@ -102,11 +102,6 @@
             color: #f59e0b;
         }
 
-        .faq-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s ease-out;
-        }
 
         .btn-whatsapp {
             background: #25d366;
@@ -380,7 +375,7 @@
                 </a>
 
                 <!-- Desktop Clean Links Menu -->
-                <ul class="hidden lg:flex items-center gap-7 font-bold text-gray-700">
+                <ul class="hidden lg:flex items-center gap-4 xl:gap-7 whitespace-nowrap font-bold text-gray-700">
                     <li><a href="/" class="hover:text-primary-custom transition text-gray-700">الرئيسية</a></li>
                     <li><a href="/about/" class="hover:text-primary-custom transition text-gray-700">من نحن</a></li>
                     
@@ -435,10 +430,31 @@
             <ul class="flex flex-col p-4 space-y-1 font-bold text-right text-gray-800">
                 <li><a href="/" class="block py-3 px-4 hover:bg-blue-50 rounded-xl">الرئيسية</a></li>
                 <li><a href="/about/" class="block py-3 px-4 hover:bg-blue-50 rounded-xl">من نحن</a></li>
-                <li><a href="/furniture-moving-prices-in-jeddah/" class="block py-3 px-4 bg-blue-50 text-primary-custom rounded-xl font-bold">أسعار نقل العفش بجدة</a></li>
                 <li><a href="/" class="block py-3 px-4 hover:bg-blue-50 rounded-xl">نقل عفش بجدة</a></li>
-                <li><a href="/furniture-assembly-jeddah/" class="block py-3 px-4 hover:bg-blue-50 rounded-xl">فك وتركيب الأثاث</a></li>
-                <li><a href="/furniture-packing-jeddah/" class="block py-3 px-4 hover:bg-blue-50 rounded-xl">تغليف العفش</a></li>
+                <li>
+                    <button type="button" id="mobile-services-btn" class="w-full flex justify-between items-center py-3 px-4 hover:bg-blue-50 rounded-xl font-bold" aria-expanded="false" aria-controls="mobile-services-dropdown">
+                        <span>خدمات نقل العفش</span>
+                        <i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    <ul id="mobile-services-dropdown" class="hidden bg-gray-50 rounded-xl mt-2 p-2">
+                        <li><a href="/furniture-moving-in-jeddah/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-primary transition border-b border-gray-100 last:border-0">نقل الأثاث المنزلي بجدة</a></li>
+                        <li><a href="/apartment-furniture-moving-jeddah/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-primary transition border-b border-gray-100 last:border-0">نقل عفش شقق بجدة</a></li>
+                        <li><a href="/villa-furniture-moving-jeddah/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-primary transition border-b border-gray-100 last:border-0">نقل عفش فلل بجدة</a></li>
+                        <li><a href="/furniture-packing-jeddah/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-primary transition border-b border-gray-100 last:border-0">تغليف العفش بجدة</a></li>
+                        <li><a href="/furniture-assembly-jeddah/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-primary transition border-b border-gray-100 last:border-0">فك وتركيب الأثاث بجدة</a></li>
+                        <li><a href="/furniture-moving-truck-in-jeddah/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-primary transition border-b border-gray-100 last:border-0">دينا نقل عفش بجدة</a></li>
+                        <li><a href="/small-truck-furniture-moving-jeddah/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-primary transition border-b border-gray-100 last:border-0">دباب نقل عفش بجدة</a></li>
+                        <li><a href="/loading-unloading-workers-jeddah/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-primary transition border-b border-gray-100 last:border-0">عمال تحميل وتنزيل بجدة</a></li>
+                        <li><a href="/bedroom-moving-jeddah/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-primary transition border-b border-gray-100 last:border-0">نقل غرف النوم بجدة</a></li>
+                        <li><a href="/kitchen-moving-jeddah/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-primary transition border-b border-gray-100 last:border-0">نقل المطابخ بجدة</a></li>
+                        <li><a href="/electrical-appliances-moving-jeddah/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-primary transition border-b border-gray-100 last:border-0">نقل الأجهزة الكهربائية</a></li>
+                        <li><a href="/office-and-company-moving-jeddah/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-primary transition border-b border-gray-100 last:border-0">نقل المكاتب والشركات</a></li>
+                        <li><a href="/furniture-storage-in-jeddah/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-primary transition border-b border-gray-100 last:border-0">تخزين الأثاث بجدة</a></li>
+                        <li><a href="/old-furniture-removal-jeddah/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-primary transition border-b border-gray-100 last:border-0">التخلص من الأثاث القديم</a></li>
+                        <li><a href="/cities/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-primary transition border-b border-gray-100 last:border-0">النقل من جدة إلى المدن</a></li>
+                        <li><a href="/furniture-moving-prices-in-jeddah/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-primary transition border-b border-gray-100 last:border-0">أسعار نقل العفش بجدة</a></li>
+                    </ul>
+                </li>
                 <li><a href="/areas/" class="block py-3 px-4 hover:bg-blue-50 rounded-xl">أحياء جدة</a></li>
                 <li><a href="/blog/" class="block py-3 px-4 hover:bg-blue-50 rounded-xl">المدونة</a></li>
                 <li><a href="/faq/" class="block py-3 px-4 hover:bg-blue-50 rounded-xl">الأسئلة الشائعة</a></li>
@@ -811,81 +827,13 @@
 </footer>
 <!-- footer:end -->
 </div>
-    <script src="/assets/js/footer.js" defer></script>
+    <script src="/assets/js/main.js?v=aa21d94d" defer></script>
+    <script src="/assets/js/footer.js?v=5870fe71" defer></script>
 
     <!-- Page Interaction Scripts -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            // Accessible Mobile Menu Toggle
-            const menuBtn = document.getElementById('menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-
-            if (menuBtn && mobileMenu) {
-                menuBtn.addEventListener('click', function () {
-                    const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
-                    menuBtn.setAttribute('aria-expanded', !isExpanded);
-                    mobileMenu.classList.toggle('hidden');
-                });
-            }
-
-            // Accessible FAQ Accordion Toggle with ARIA State Update
-            const faqToggles = document.querySelectorAll('.faq-toggle');
-            faqToggles.forEach(toggle => {
-                toggle.addEventListener('click', function () {
-                    const content = this.nextElementSibling;
-                    const icon = this.querySelector('i');
-                    const isExpanded = this.getAttribute('aria-expanded') === 'true';
-                    
-                    // Close other items
-                    faqToggles.forEach(otherToggle => {
-                        if (otherToggle !== this) {
-                            otherToggle.setAttribute('aria-expanded', 'false');
-                            otherToggle.nextElementSibling?.classList.add('hidden');
-                            otherToggle.querySelector('i')?.classList.remove('rotate-180');
-                        }
-                    });
-
-                    // Toggle current item
-                    if (content) {
-                        this.setAttribute('aria-expanded', !isExpanded);
-                        content.classList.toggle('hidden');
-                        if (icon) icon.classList.toggle('rotate-180');
-                    }
-                });
-            });
-
-            // Smooth Scroll Active Sidebar Indicator (Throttled & Passive)
-            const sections = document.querySelectorAll('.content-section, #hero');
-            const navItems = document.querySelectorAll('.nav-item');
-            let ticking = false;
-
-            window.addEventListener('scroll', function () {
-                if (!ticking) {
-                    window.requestAnimationFrame(function () {
-                        let current = '';
-                        sections.forEach(section => {
-                            const sectionTop = section.offsetTop - 120;
-                            if (window.scrollY >= sectionTop) {
-                                current = section.getAttribute('id');
-                            }
-                        });
-
-                        navItems.forEach(item => {
-                            item.classList.remove('active');
-                            if (item.getAttribute('href') === '#' + current) {
-                                item.classList.add('active');
-                            }
-                        });
-                        ticking = false;
-                    });
-                    ticking = true;
-                }
-            }, { passive: true });
-        });
-    </script>
 
     <!-- Services Dynamic Injection script -->
-    <script src="/assets/js/services.js" defer></script>
+    <script src="/assets/js/services.js?v=4263df0b" defer></script>
 </body>
 
 </html>

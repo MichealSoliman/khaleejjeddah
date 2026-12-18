@@ -34,8 +34,8 @@
 
     <!-- CSS -->
     <link rel="preload" href="/assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/dist/output.css">
-    <link rel="stylesheet" href="/assets/css/fa-subset.css?v=2">
+    <link rel="stylesheet" href="/dist/output.css?v=3b96fe22">
+    <link rel="stylesheet" href="/assets/css/fa-subset.css?v=6023d4c8">
 
     <!-- Schema Markup -->
     <script type="application/ld+json">
@@ -148,7 +148,7 @@
                 </a>
 
                 <!-- Desktop Navigation Links -->
-                <nav class="hidden lg:flex items-center gap-7 font-bold text-gray-700 text-sm" aria-label="القائمة الرئيسية">
+                <nav class="hidden xl:flex items-center gap-4 whitespace-nowrap font-bold text-gray-700 text-sm" aria-label="القائمة الرئيسية">
                     <a href="/" class="hover:text-primary transition py-1">الرئيسية</a>
                     
                     <!-- Services Menu Dropdown -->
@@ -187,7 +187,7 @@
                 </nav>
 
                 <!-- Desktop CTA Buttons -->
-                <div class="hidden md:flex items-center gap-3">
+                <div class="hidden xl:flex items-center gap-3 whitespace-nowrap">
                     <a href="https://wa.me/966558601888" target="_blank" rel="noopener noreferrer" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2.5 rounded-xl font-bold text-sm transition flex items-center gap-2 shadow-sm" aria-label="تواصل واتساب مع خليج جدة">
                         <i class="fab fa-whatsapp text-lg"></i>
                         <span>واتساب</span>
@@ -199,7 +199,7 @@
                 </div>
 
                 <!-- Mobile Header Action & Menu Trigger -->
-                <div class="flex items-center gap-2 lg:hidden">
+                <div class="flex items-center gap-2 xl:hidden">
                     <a href="tel:0558601888" class="bg-primary text-white p-2.5 rounded-xl text-sm" aria-label="اتصال هاتفي سريع">
                         <i class="fas fa-phone-alt"></i>
                     </a>
@@ -214,23 +214,31 @@
         </div>
 
         <!-- Accessible Mobile Menu Drawer -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 shadow-2xl max-h-[85vh] overflow-y-auto">
+        <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-gray-100 shadow-2xl max-h-[85vh] overflow-y-auto">
             <div class="p-4 space-y-3 font-bold text-gray-800">
                 <a href="/" class="block py-2.5 px-3 rounded-xl hover:bg-gray-50 transition">الرئيسية</a>
                 <a href="/services/" class="block py-2.5 px-3 rounded-xl bg-blue-50 text-primary">جميع خدمات نقل العفش</a>
                 
                 <div class="pr-2 space-y-1 text-sm font-medium text-gray-600 border-r-2 border-primary mr-2">
                     <a href="/" class="block py-1.5 px-2 hover:text-primary">نقل عفش بجدة</a>
-                    <a href="/furniture-packing-jeddah/" class="block py-1.5 px-2 hover:text-primary">تغليف العفش بجدة</a>
-                    <a href="/furniture-assembly-jeddah/" class="block py-1.5 px-2 hover:text-primary">فك وتركيب الأثاث</a>
-                    <a href="/bedroom-moving-jeddah/" class="block py-1.5 px-2 hover:text-primary">نقل غرف النوم</a>
-                    <a href="/kitchen-moving-jeddah/" class="block py-1.5 px-2 hover:text-primary">نقل المطابخ</a>
-                    <a href="/office-and-company-moving-jeddah/" class="block py-1.5 px-2 hover:text-primary">نقل المكاتب والشركات</a>
-                    <a href="/furniture-moving-truck-in-jeddah/" class="block py-1.5 px-2 hover:text-primary">دينا نقل عفش بجدة</a>
-                    <a href="/furniture-storage-in-jeddah/" class="block py-1.5 px-2 hover:text-primary">تخزين الأثاث في جدة</a>
-                    <a href="/electrical-appliances-moving-jeddah/" class="block py-1.5 px-2 hover:text-primary">نقل الأجهزة الكهربائية</a>
-                    <a href="/apartment-furniture-moving-jeddah/" class="block py-1.5 px-2 hover:text-primary">نقل عفش شقق بجدة</a>
-                    <a href="/villa-furniture-moving-jeddah/" class="block py-1.5 px-2 hover:text-primary">نقل عفش فلل بجدة</a>
+                    <ul id="mobile-services-dropdown" class="space-y-1">
+                        <li><a href="/furniture-moving-in-jeddah/" class="block py-1.5 px-2 hover:text-primary">نقل الأثاث المنزلي بجدة</a></li>
+                        <li><a href="/apartment-furniture-moving-jeddah/" class="block py-1.5 px-2 hover:text-primary">نقل عفش شقق بجدة</a></li>
+                        <li><a href="/villa-furniture-moving-jeddah/" class="block py-1.5 px-2 hover:text-primary">نقل عفش فلل بجدة</a></li>
+                        <li><a href="/furniture-packing-jeddah/" class="block py-1.5 px-2 hover:text-primary">تغليف العفش بجدة</a></li>
+                        <li><a href="/furniture-assembly-jeddah/" class="block py-1.5 px-2 hover:text-primary">فك وتركيب الأثاث بجدة</a></li>
+                        <li><a href="/furniture-moving-truck-in-jeddah/" class="block py-1.5 px-2 hover:text-primary">دينا نقل عفش بجدة</a></li>
+                        <li><a href="/small-truck-furniture-moving-jeddah/" class="block py-1.5 px-2 hover:text-primary">دباب نقل عفش بجدة</a></li>
+                        <li><a href="/loading-unloading-workers-jeddah/" class="block py-1.5 px-2 hover:text-primary">عمال تحميل وتنزيل بجدة</a></li>
+                        <li><a href="/bedroom-moving-jeddah/" class="block py-1.5 px-2 hover:text-primary">نقل غرف النوم بجدة</a></li>
+                        <li><a href="/kitchen-moving-jeddah/" class="block py-1.5 px-2 hover:text-primary">نقل المطابخ بجدة</a></li>
+                        <li><a href="/electrical-appliances-moving-jeddah/" class="block py-1.5 px-2 hover:text-primary">نقل الأجهزة الكهربائية</a></li>
+                        <li><a href="/office-and-company-moving-jeddah/" class="block py-1.5 px-2 hover:text-primary">نقل المكاتب والشركات</a></li>
+                        <li><a href="/furniture-storage-in-jeddah/" class="block py-1.5 px-2 hover:text-primary">تخزين الأثاث بجدة</a></li>
+                        <li><a href="/old-furniture-removal-jeddah/" class="block py-1.5 px-2 hover:text-primary">التخلص من الأثاث القديم</a></li>
+                        <li><a href="/cities/" class="block py-1.5 px-2 hover:text-primary">النقل من جدة إلى المدن</a></li>
+                        <li><a href="/furniture-moving-prices-in-jeddah/" class="block py-1.5 px-2 hover:text-primary">أسعار نقل العفش بجدة</a></li>
+                    </ul>
                 </div>
 
                 <a href="/furniture-moving-prices-in-jeddah/" class="block py-2.5 px-3 rounded-xl hover:bg-gray-50 transition">أسعار نقل العفش</a>
@@ -923,23 +931,8 @@
 </footer>
 <!-- footer:end -->
 </div>
-    <script src="/assets/js/footer.js" defer></script>
+    <script src="/assets/js/main.js?v=aa21d94d" defer></script>
+    <script src="/assets/js/footer.js?v=5870fe71" defer></script>
 
-    <!-- JavaScript -->
-    <script>
-        // Mobile Menu Toggle
-        const menuBtn = document.getElementById('menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        if (menuBtn && mobileMenu) {
-            menuBtn.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-                const icon = menuBtn.querySelector('i');
-                if (icon) {
-                    icon.classList.toggle('fa-bars');
-                    icon.classList.toggle('fa-times');
-                }
-            });
-        }
-    </script>
 </body>
 </html>

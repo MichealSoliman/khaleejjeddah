@@ -34,8 +34,8 @@
 
     <!-- Local Tailwind CSS & FontAwesome -->
     <link rel="preload" href="/assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/dist/output.css">
-    <link rel="stylesheet" href="/assets/css/fa-subset.css?v=2">
+    <link rel="stylesheet" href="/dist/output.css?v=3b96fe22">
+    <link rel="stylesheet" href="/assets/css/fa-subset.css?v=6023d4c8">
 
     <!-- Schema Markup -->
     <script type="application/ld+json">
@@ -103,6 +103,67 @@
       ]
     }
     </script>
+    <style>
+.feature-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.feature-icon i {
+    transition: transform 0.3s;
+}
+.feature-card:hover .feature-icon i {
+    transform: scale(1.1);
+}
+.why-choose-us .container {
+    animation: fadeInUp 0.8s ease-out;
+}
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* تخصيص حركة الـ Accordion */
+.faq-answer {
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.faq-icon {
+    transition: transform 0.3s ease;
+}
+.rotate-180 {
+    transform: rotate(180deg);
+}
+/* تحسين المظهر على الجوال */
+@media (max-width: 640px) {
+    .faq-question span {
+        font-size: 1rem;
+    }
+    .faq-question {
+        padding: 1rem;
+    }
+}
+/* تأثير hover على البطاقة */
+.faq-item:hover {
+    border-color: #e0e7ff;
+    background-color: #ffffff;
+}
+.bg-primary-dark {
+    background-color: #1e40af; /* لون أزرق غامق */
+}
+.bg-gradient-to-br {
+    background-image: linear-gradient(to bottom right, var(--tw-gradient-stops));
+}
+/* التأكد من تناسق لون الخلفية مع باقي الموقع */
+.bg-gray-50 {
+    background-color: #f9fafb;
+}
+.shadow-2xl {
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+}
+    </style>
 </head>
 <body class="bg-white text-gray-800">
 
@@ -130,7 +191,7 @@
                 </a>
 
                 <!-- Desktop Menu -->
-                <ul class="hidden lg:flex items-center gap-8 font-semibold">
+                <ul class="hidden lg:flex items-center gap-4 xl:gap-8 whitespace-nowrap font-semibold">
                     <li><a href="/" class="hover:text-primary transition">الرئيسية</a></li>
                     <li><a href="/about/" class="hover:text-primary transition">من نحن</a></li>
                     
@@ -171,7 +232,7 @@
                 </div>
 
                 <!-- Mobile Menu Toggle -->
-                <button id="menu-btn" class="lg:hidden text-2xl text-primary focus:outline-none" aria-label="فتح القائمة">
+                <button type="button" id="menu-btn" class="lg:hidden text-2xl text-primary focus:outline-none" aria-label="فتح القائمة">
                     <i class="fas fa-bars"></i>
                 </button>
             </div>
@@ -184,10 +245,10 @@
                 <li><a href="/about/" class="block py-3 px-4 hover:bg-blue-50 rounded-xl transition font-bold">من نحن</a></li>
                 
                 <li>
-                    <div class="w-full flex justify-between items-center py-3 px-4 hover:bg-blue-50 rounded-xl transition font-bold cursor-pointer" onclick="document.getElementById('mobile-services-dropdown').classList.toggle('hidden')">
+                    <button type="button" id="mobile-services-btn" class="w-full flex justify-between items-center py-3 px-4 hover:bg-blue-50 rounded-xl transition font-bold" aria-expanded="false" aria-controls="mobile-services-dropdown">
                         <span>الخدمات</span>
                         <i class="fas fa-chevron-down"></i>
-                    </div>
+                    </button>
                     <ul id="mobile-services-dropdown" class="hidden bg-gray-50 rounded-xl mt-2 p-2">
                         <li><a href="/furniture-moving-in-jeddah/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-primary transition border-b border-gray-100 last:border-0">نقل الأثاث المنزلي بجدة</a></li>
                         <li><a href="/apartment-furniture-moving-jeddah/" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-primary transition border-b border-gray-100 last:border-0">نقل عفش شقق بجدة</a></li>
@@ -339,8 +400,8 @@
                     <a href="/contact-us/" class="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white font-bold py-3 px-8 rounded-full shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5">
                         اطلب خدمتك الآن <i class="fas fa-arrow-left"></i>
                     </a>
-                    <a href="#" class="inline-flex items-center gap-2 border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold py-3 px-6 rounded-full transition-all duration-300">
-                        تعرف على فريقنا <i class="fas fa-users"></i>
+                    <a href="/services/" class="inline-flex items-center gap-2 border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold py-3 px-6 rounded-full transition-all duration-300">
+                        تصفح خدماتنا <i class="fas fa-layer-group"></i>
                     </a>
                 </div>
             </div>
@@ -495,31 +556,6 @@
     </div>
 </section>
 
-<!-- إضافة بعض CSS للتأثيرات الإضافية (اختياري داخل style أو يمكن إضافته) -->
-<style>
-    .feature-card {
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .feature-icon i {
-        transition: transform 0.3s;
-    }
-    .feature-card:hover .feature-icon i {
-        transform: scale(1.1);
-    }
-    .why-choose-us .container {
-        animation: fadeInUp 0.8s ease-out;
-    }
-    @keyframes fadeInUp {
-        from {
-            opacity: 0;
-            transform: translateY(30px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-</style>
 
 
 
@@ -546,7 +582,7 @@
             <div class="space-y-5" id="faq-accordion">
                 <!-- سؤال 1 -->
                 <div class="faq-item bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100">
-                    <button class="faq-question w-full flex items-center justify-between p-5 md:p-6 text-right font-bold text-gray-800 text-lg hover:bg-blue-50/30 transition-all rounded-2xl group">
+                    <button type="button" class="faq-question w-full flex items-center justify-between p-5 md:p-6 text-right font-bold text-gray-800 text-lg hover:bg-blue-50/30 transition-all rounded-2xl group">
                         <span class="flex items-center gap-3">
                             <i class="fas fa-coins text-primary text-xl group-hover:scale-110 transition"></i>
                             <span>كم تكلفة نقل العفش في جدة؟</span>
@@ -562,7 +598,7 @@
 
                 <!-- سؤال 2 -->
                 <div class="faq-item bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100">
-                    <button class="faq-question w-full flex items-center justify-between p-5 md:p-6 text-right font-bold text-gray-800 text-lg hover:bg-blue-50/30 transition-all rounded-2xl group">
+                    <button type="button" class="faq-question w-full flex items-center justify-between p-5 md:p-6 text-right font-bold text-gray-800 text-lg hover:bg-blue-50/30 transition-all rounded-2xl group">
                         <span class="flex items-center gap-3">
                             <i class="fas fa-box-open text-primary text-xl group-hover:scale-110 transition"></i>
                             <span>هل توفرون خدمة التغليف والفك والتركيب؟</span>
@@ -578,7 +614,7 @@
 
                 <!-- سؤال 3 -->
                 <div class="faq-item bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100">
-                    <button class="faq-question w-full flex items-center justify-between p-5 md:p-6 text-right font-bold text-gray-800 text-lg hover:bg-blue-50/30 transition-all rounded-2xl group">
+                    <button type="button" class="faq-question w-full flex items-center justify-between p-5 md:p-6 text-right font-bold text-gray-800 text-lg hover:bg-blue-50/30 transition-all rounded-2xl group">
                         <span class="flex items-center gap-3">
                             <i class="fas fa-handshake text-primary text-xl group-hover:scale-110 transition"></i>
                             <span>هل يوجد ضمان على خدمات النقل؟</span>
@@ -594,7 +630,7 @@
 
                 <!-- سؤال 4 -->
                 <div class="faq-item bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100">
-                    <button class="faq-question w-full flex items-center justify-between p-5 md:p-6 text-right font-bold text-gray-800 text-lg hover:bg-blue-50/30 transition-all rounded-2xl group">
+                    <button type="button" class="faq-question w-full flex items-center justify-between p-5 md:p-6 text-right font-bold text-gray-800 text-lg hover:bg-blue-50/30 transition-all rounded-2xl group">
                         <span class="flex items-center gap-3">
                             <i class="fas fa-clock text-primary text-xl group-hover:scale-110 transition"></i>
                             <span>هل تعملون خلال العطلات الرسمية؟</span>
@@ -610,7 +646,7 @@
 
                 <!-- سؤال 5 -->
                 <div class="faq-item bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100">
-                    <button class="faq-question w-full flex items-center justify-between p-5 md:p-6 text-right font-bold text-gray-800 text-lg hover:bg-blue-50/30 transition-all rounded-2xl group">
+                    <button type="button" class="faq-question w-full flex items-center justify-between p-5 md:p-6 text-right font-bold text-gray-800 text-lg hover:bg-blue-50/30 transition-all rounded-2xl group">
                         <span class="flex items-center gap-3">
                             <i class="fas fa-map-marker-alt text-primary text-xl group-hover:scale-110 transition"></i>
                             <span>هل تنقلون العفش خارج مدينة جدة؟</span>
@@ -626,7 +662,7 @@
 
                 <!-- سؤال 6 -->
                 <div class="faq-item bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100">
-                    <button class="faq-question w-full flex items-center justify-between p-5 md:p-6 text-right font-bold text-gray-800 text-lg hover:bg-blue-50/30 transition-all rounded-2xl group">
+                    <button type="button" class="faq-question w-full flex items-center justify-between p-5 md:p-6 text-right font-bold text-gray-800 text-lg hover:bg-blue-50/30 transition-all rounded-2xl group">
                         <span class="flex items-center gap-3">
                             <i class="fas fa-warehouse text-primary text-xl group-hover:scale-110 transition"></i>
                             <span>هل لديكم مستودعات لتخزين الأثاث؟</span>
@@ -642,7 +678,7 @@
 
                 <!-- سؤال 7 -->
                 <div class="faq-item bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100">
-                    <button class="faq-question w-full flex items-center justify-between p-5 md:p-6 text-right font-bold text-gray-800 text-lg hover:bg-blue-50/30 transition-all rounded-2xl group">
+                    <button type="button" class="faq-question w-full flex items-center justify-between p-5 md:p-6 text-right font-bold text-gray-800 text-lg hover:bg-blue-50/30 transition-all rounded-2xl group">
                         <span class="flex items-center gap-3">
                             <i class="fas fa-tachometer-alt text-primary text-xl group-hover:scale-110 transition"></i>
                             <span>كم تستغرق عملية نقل العفش بالكامل؟</span>
@@ -658,7 +694,7 @@
 
                 <!-- سؤال 8 -->
                 <div class="faq-item bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100">
-                    <button class="faq-question w-full flex items-center justify-between p-5 md:p-6 text-right font-bold text-gray-800 text-lg hover:bg-blue-50/30 transition-all rounded-2xl group">
+                    <button type="button" class="faq-question w-full flex items-center justify-between p-5 md:p-6 text-right font-bold text-gray-800 text-lg hover:bg-blue-50/30 transition-all rounded-2xl group">
                         <span class="flex items-center gap-3">
                             <i class="fas fa-credit-card text-primary text-xl group-hover:scale-110 transition"></i>
                             <span>ما هي طرق الدفع المتاحة؟</span>
@@ -674,7 +710,7 @@
 
                 <!-- سؤال 9 -->
                 <div class="faq-item bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100">
-                    <button class="faq-question w-full flex items-center justify-between p-5 md:p-6 text-right font-bold text-gray-800 text-lg hover:bg-blue-50/30 transition-all rounded-2xl group">
+                    <button type="button" class="faq-question w-full flex items-center justify-between p-5 md:p-6 text-right font-bold text-gray-800 text-lg hover:bg-blue-50/30 transition-all rounded-2xl group">
                         <span class="flex items-center gap-3">
                             <i class="fas fa-shield-alt text-primary text-xl group-hover:scale-110 transition"></i>
                             <span>هل العمالة مؤمنة ولديها تصاريح عمل؟</span>
@@ -690,7 +726,7 @@
 
                 <!-- سؤال 10 -->
                 <div class="faq-item bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100">
-                    <button class="faq-question w-full flex items-center justify-between p-5 md:p-6 text-right font-bold text-gray-800 text-lg hover:bg-blue-50/30 transition-all rounded-2xl group">
+                    <button type="button" class="faq-question w-full flex items-center justify-between p-5 md:p-6 text-right font-bold text-gray-800 text-lg hover:bg-blue-50/30 transition-all rounded-2xl group">
                         <span class="flex items-center gap-3">
                             <i class="fas fa-calendar-alt text-primary text-xl group-hover:scale-110 transition"></i>
                             <span>كيف يمكنني حجز الخدمة؟</span>
@@ -708,89 +744,11 @@
     </div>
 </section>
 
-<script>
-    // تفعيل Accordion لجميع الأسئلة
-    document.addEventListener('DOMContentLoaded', function() {
-        const faqItems = document.querySelectorAll('.faq-item');
-        
-        faqItems.forEach(item => {
-            const questionBtn = item.querySelector('.faq-question');
-            const answerDiv = item.querySelector('.faq-answer');
-            const icon = questionBtn.querySelector('.faq-icon');
-            
-            // إغلاق الكل مبدئياً (اختياري: يمكن فتح أول سؤال تلقائياً)
-            answerDiv.style.maxHeight = null;
-            
-            questionBtn.addEventListener('click', function() {
-                // إغلاق العناصر الأخرى إذا أردت (نظام accordion بفتح عنصر واحد فقط)
-                // إذا أردت فتح أكثر من سؤال في نفس الوقت، قم بإزالة هذا الجزء
-                faqItems.forEach(otherItem => {
-                    if (otherItem !== item) {
-                        const otherAnswer = otherItem.querySelector('.faq-answer');
-                        const otherIcon = otherItem.querySelector('.faq-icon');
-                        otherAnswer.style.maxHeight = null;
-                        otherIcon.classList.remove('rotate-180');
-                    }
-                });
-                
-                // تبديل فتح/إغلاق العنصر الحالي
-                if (answerDiv.style.maxHeight && answerDiv.style.maxHeight !== '0px') {
-                    answerDiv.style.maxHeight = null;
-                    icon.classList.remove('rotate-180');
-                } else {
-                    answerDiv.style.maxHeight = answerDiv.scrollHeight + 'px';
-                    icon.classList.add('rotate-180');
-                }
-            });
-        });
-    });
-</script>
 
-<style>
-    /* تخصيص حركة الـ Accordion */
-    .faq-answer {
-        transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .faq-icon {
-        transition: transform 0.3s ease;
-    }
-    .rotate-180 {
-        transform: rotate(180deg);
-    }
-    /* تحسين المظهر على الجوال */
-    @media (max-width: 640px) {
-        .faq-question span {
-            font-size: 1rem;
-        }
-        .faq-question {
-            padding: 1rem;
-        }
-    }
-    /* تأثير hover على البطاقة */
-    .faq-item:hover {
-        border-color: #e0e7ff;
-        background-color: #ffffff;
-    }
-</style>
 
 
 
 <!-- إضافة بعض التعديلات البسيطة للألوان -->
-<style>
-    .bg-primary-dark {
-        background-color: #1e40af; /* لون أزرق غامق */
-    }
-    .bg-gradient-to-br {
-        background-image: linear-gradient(to bottom right, var(--tw-gradient-stops));
-    }
-    /* التأكد من تناسق لون الخلفية مع باقي الموقع */
-    .bg-gray-50 {
-        background-color: #f9fafb;
-    }
-    .shadow-2xl {
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
-    }
-</style>
 <!-- Footer - نسخة مطورة ومبدعة مع تصميم كبير واحترافي -->
     <!-- Floating Action Buttons -->
     <a href="tel:0558601888" class="float-call" aria-label="اتصال مباشر"><i class="fas fa-phone-alt"></i></a>
@@ -963,80 +921,15 @@
 </footer>
 <!-- footer:end -->
 </div>
-    <script src="/assets/js/footer.js" defer></script>
+    <script src="/assets/js/main.js?v=aa21d94d" defer></script>
+    <script src="/assets/js/footer.js?v=5870fe71" defer></script>
 
     <!-- Scroll To Top -->
-    <button id="scroll-top" class="fixed bottom-8 right-8 w-12 h-12 bg-primary text-white rounded-2xl shadow-2xl flex items-center justify-center opacity-0 invisible transition-all duration-300 z-50 hover:-translate-y-2">
+    <button type="button" id="scroll-top" aria-label="العودة إلى أعلى الصفحة" class="fixed bottom-8 right-8 w-12 h-12 bg-primary text-white rounded-2xl shadow-2xl flex items-center justify-center opacity-0 invisible transition-all duration-300 z-50 hover:-translate-y-2">
         <i class="fas fa-arrow-up"></i>
     </button>
 
-    <!-- JavaScript -->
     <script>
-        // Navbar scroll effect
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('md:top-0');
-                navbar.classList.remove('md:top-auto');
-            } else {
-                navbar.classList.remove('md:top-0');
-                navbar.classList.add('md:top-auto');
-            }
-        });
-
-        // Mobile Menu Toggle
-        const menuBtn = document.getElementById('menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-            const icon = menuBtn.querySelector('i');
-            icon.classList.toggle('fa-bars');
-            icon.classList.toggle('fa-times');
-        });
-
-        // Close mobile menu on link click
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                const icon = menuBtn.querySelector('i');
-                icon.classList.add('fa-bars');
-                icon.classList.remove('fa-times');
-            });
-        });
-
-        // FAQ Accordion
-        document.querySelectorAll('.faq-toggle').forEach(toggle => {
-            toggle.addEventListener('click', () => {
-                const item = toggle.parentElement;
-                const isActive = item.classList.contains('active');
-                
-                // Close all others
-                document.querySelectorAll('.faq-item').forEach(otherItem => {
-                    otherItem.classList.remove('active');
-                });
-
-                if (!isActive) {
-                    item.classList.add('active');
-                }
-            });
-        });
-
-        // Scroll To Top Button
-        const scrollTopBtn = document.getElementById('scroll-top');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 500) {
-                scrollTopBtn.classList.remove('opacity-0', 'invisible');
-                scrollTopBtn.classList.add('opacity-100', 'visible');
-            } else {
-                scrollTopBtn.classList.add('opacity-0', 'invisible');
-                scrollTopBtn.classList.remove('opacity-100', 'visible');
-            }
-        });
-
-        scrollTopBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-
         // Simple Reveal Animation
         const revealElements = document.querySelectorAll('[data-aos]');
         const revealObserver = new IntersectionObserver((entries) => {
@@ -1057,7 +950,7 @@
         });
     </script>
 
-    <script src="/assets/js/services.js" defer></script>
+    <script src="/assets/js/services.js?v=4263df0b" defer></script>
 </body>
 </html>
 
