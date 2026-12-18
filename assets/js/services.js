@@ -7,11 +7,14 @@ const servicesList = [
     { name: "تغليف العفش بجدة", url: "/furniture-packing-jeddah/" },
     { name: "فك وتركيب الأثاث بجدة", url: "/furniture-assembly-jeddah/" },
     { name: "دينا نقل عفش بجدة", url: "/furniture-moving-truck-in-jeddah/" },
+    { name: "دباب نقل عفش بجدة", url: "/small-truck-furniture-moving-jeddah/" },
+    { name: "عمال تحميل وتنزيل بجدة", url: "/loading-unloading-workers-jeddah/" },
     { name: "نقل غرف النوم بجدة", url: "/bedroom-moving-jeddah/" },
     { name: "نقل المطابخ بجدة", url: "/kitchen-moving-jeddah/" },
     { name: "نقل الأجهزة الكهربائية", url: "/electrical-appliances-moving-jeddah/" },
     { name: "نقل المكاتب والشركات", url: "/office-and-company-moving-jeddah/" },
     { name: "تخزين الأثاث بجدة", url: "/furniture-storage-in-jeddah/" },
+    { name: "التخلص من الأثاث القديم", url: "/old-furniture-removal-jeddah/" },
     { name: "النقل من جدة إلى المدن", url: "/cities/" },
     { name: "أسعار نقل العفش بجدة", url: "/furniture-moving-prices-in-jeddah/" }
 ];
