@@ -107,6 +107,13 @@ function stampAssets(html) {
     return STAMPS.reduce((h, [re, to]) => h.replace(re, to), html);
 }
 
+// Visit / call / WhatsApp click counter (owner's panel). Added once to the <head> of every page.
+const TRACKER = '<script src="https://panel.deraalharam.com/t.js" data-site="0fa828ec62a643c3" async></script>';
+function addTracker(html) {
+    const clean = html.replace(/[ \t]*<script src="https:\/\/panel\.deraalharam\.com\/t\.js"[^>]*><\/script>\n?/g, '');
+    return clean.replace('</head>', `    ${TRACKER}\n</head>`);
+}
+
 const footer = fs.readFileSync(path.join(ROOT, 'footer.html'), 'utf8');
 let changed = 0;
 for (const file of listPages(ROOT)) {
@@ -116,6 +123,7 @@ for (const file of listPages(ROOT)) {
     html = fillDropdown(html, 'desktop-services-dropdown', url);
     html = fillDropdown(html, 'mobile-services-dropdown', url);
     html = stampAssets(html);
+    html = addTracker(html);
     if (html !== before) {
         fs.writeFileSync(file, html);
         changed++;
